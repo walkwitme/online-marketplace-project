@@ -1,0 +1,34 @@
+body{
+    min-height: 100vh;
+}
+
+img{
+    max-inline-size: 80%;
+    padding :5px;
+}
+.figures{
+    width : auto;
+    height : auto;
+    background-color: aquamarine;
+    border : 3px solid black;
+
+}
+.products-section{
+    display : grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr ;
+
+}
+.add-to-cart{
+    background-color: chocolate;
+    border-radius: 3px;
+}
+.shopping-cart{
+    width : 50px;
+    height:50px;
+    border-radius:25px;
+    background-color: chocolate;
+    color :antiquewhite;
+    position :sticky;
+    border : none
+
+}
