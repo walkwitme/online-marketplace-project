@@ -1,20 +1,27 @@
 from fastapi import FastAPI
 from models import product,order,order_item
+from fastapi.middleware.cors import CORSMiddleware
 
 app=FastAPI()
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 order_history = []
 count = 0
 products = [
-    product(id= 1,name="baggy jeans",description="large jeans for men",price=15000,quantity=10),
-    product(id= 2,name="pant chain",description="silver plated pant chain",price=4000,quantity=15),
-    product(id= 3,name="cargo pants",description="unisex stylistic trousers",price=20000,quantity=10),
-    product(id= 4,name="t-shirts",description="plain single colored t-shirts",price=5000,quantity=40),
-    product(id= 5,name="baggy jorts",description="big jean shorts",price=10000,quantity=12),
-    product(id=6,name="wave cap",description="cap for peolple on short hair",price=3000,quantity=30),
-    product(id=7,name="NB 1000",description="New Balance shoes model 1000",price=45000,quantity=10),
-    product(id=8,name="Timberland",description="stylised big shoes",price=150000,quantity=5),
-    product(id=9,name="baggy black pants",description="big and long official style pants",price=4500,quantity=20)
+    product(id= 1,name="baggy jeans",description="large jeans for men",price=15000,quantity=10,image_location="../img/baggy-jeans.jpg"),
+    product(id= 2,name="pant chain",description="silver plated pant chain",price=4000,quantity=15,image_location="../img/pant-chain.jpg"),
+    product(id= 3,name="cargo pants",description="unisex stylistic trousers",price=20000,quantity=10,image_location="../img/cargo-pants.jpg"),
+    product(id= 4,name="t-shirts",description="plain single colored t-shirts",price=5000,quantity=40,image_location="../img/t-shirt.jpg"),
+    product(id= 5,name="baggy jorts",description="big jean shorts",price=10000,quantity=12,image_location="../img/baggy-jorts.jpg"),
+    product(id=6,name="wave cap",description="cap for peolple on short hair",price=3000,quantity=30,image_location="../img/skull_cap.jpg"),
+    product(id=7,name="NB 1000",description="New Balance shoes model 1000",price=45000,quantity=10,image_location="../img/NB-1000.jpg"),
+    product(id=8,name="Timberland",description="stylised big shoes",price=150000,quantity=5,image_location="../img/timberland.jpg"),
+    product(id=9,name="baggy black pants",description="big and long official style pants",price=4500,quantity=20,image_location="../img/black-baggy-pants.jpg")
     ]
 
 
