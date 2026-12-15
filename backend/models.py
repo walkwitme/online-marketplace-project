@@ -6,6 +6,7 @@ class product(BaseModel):
     description : str
     price: float
     quantity : int
+    image_location : str
 
 class order(BaseModel):
     item_id : int

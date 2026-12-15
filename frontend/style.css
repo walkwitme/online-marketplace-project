@@ -32,3 +32,9 @@ img{
     border : none
 
 }
+.item-quantity{
+    display : inline;
+}
+.add-to-cart{
+    display: block;
+}
