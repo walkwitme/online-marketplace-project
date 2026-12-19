@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>checkout page</title>
+    <link rel="stylesheet" href="checkoutStyle.css">
+</head>
+<body>
+    <head>
+        
+    </head>
+    <main>
+        <fieldset>
+            <legend>customer's details</legend>
+
+            <div class="input_container">
+            <label for="full-name">Name (required):</label>
+            <input type="text" id="full-name"
+            placeholder="e.g., John Doe" required size="20">
+            <button type="submit">submit</button>
+            </div>
+
+            <div class="input_container">
+            <label for="email">Email(required):</label>
+            <input type="email"
+                required
+                placeholder="olamide@gmail.com"
+                id="email">
+            <button type="submit">submit</button>
+            </div>
+            
+            <div class="input_container">
+            <label for="address">address(required):</label>
+            <input type="text"
+                required
+                placeholder="onipanu junction"
+                id ="address">
+            <button type="submit">submit</button>
+            </div>
+        </fieldset>
+        <section id="product_review_section">
+            <p class="section_header">product review</p>
+            <div class="product_card">
+                <img src="../../img/baggy-jeans.jpg" alt="baggy-jeans" width="100" height="100" class="image">
+                <figcaption>baggy-jeans(count)</figcaption>
+                <p class="item_price">#20000</p>
+            </div>
+            <div class="product_card">
+                <img src="../../img/pant-chain.jpg" class="image" alt="silver plated pant chain" width="100" height="100">
+                <figcaption>pant-chain(count)</figcaption>
+                <p class="item_price">#1000</p>
+            </div>
+        </section>
+        <section>
+            <div id="price_details_holder">
+                <div id="price_details">
+                    <h3>Price Details</h3>
+                    <p> items total price : #20000</p>
+                    <p> delivery fee :5000</p>
+                    <p> discount : 0%</p>
+                    <p> Total : #25000</p>
+                </div>
+            </div>
+            <div id="place_order_btn_holder">
+                <div>
+                    <button id="place_order_btn">
+                        place order
+                    </button>
+                </div>
+            </div>
+        </section>
+        
+    </main>
+    <footer>
+
+    </footer>
+</body>
+</html>
