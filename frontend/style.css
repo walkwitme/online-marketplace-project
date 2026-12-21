@@ -32,7 +32,7 @@ img{
     transform: scale(1.05);
 }
 .products-section{
-    margin-bottom: 20px;
+    margin-bottom: 50px;
     padding : 10px;
     background-color: rgb(228, 205, 173);
     display : grid;
@@ -45,12 +45,14 @@ img{
     border-radius: 3px;
 }
 .shopping-cart{
+    display :block;
     width : 50px;
     height:50px;
     border-radius:25px;
     background-color: chocolate;
     position :sticky;
     border : none;
+    z-index: 10;
 
 }
 .item-quantity{
@@ -64,5 +66,23 @@ nav{
 }
 footer{
 display :flex;
+flex-direction: column;
 justify-content: center;
+align-items: center;
+}
+footer p{
+    margin-top: 4px;
+    margin-bottom: 4px;
+}
+nav{
+    display :block;
+    height : 20px;
+}
+nav a{
+    float :left;
+    color : chocolate
+}
+
+nav a:hover{
+    color : black;
 }

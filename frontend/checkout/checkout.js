@@ -33,7 +33,9 @@ function get_cart(){
     }
     
 }
-
+place_order_button.addEventListener("click",function(){
+    window.location.href = "../confirmation/confirmation.html"
+})
 
 async function get_product(cart_item){
     try{

@@ -3,6 +3,7 @@ let checkout_btn = document.getElementById("checkout_btn")
 let body = cart_layout.parentElement
 let no_cart_text = document.createElement('p')
 let line_break = document.createElement('br')
+let cart_header = document.getElementById('cart_header')
 
 
 
@@ -145,6 +146,8 @@ function create_cart_card(fetched_product,quantity){
 
 async function main(){
     get_cart()
+    console.log(cart_header)
+    cart_header.innerText = `Cart(${cart.length})`
     let total_price = 0
 
     if (cart.length == 0){
@@ -172,11 +175,7 @@ async function main(){
         document.createTextNode(`current total : #${total_price}`)
     )
     checkout_btn.addEventListener("click",function(){
-        if (cart.length != 0){
-            console.log("proceed to the checkout page")
-        }else{
-            console.log("back to products page")
-        }
+        window.location.href = "../checkout/checkout.html"
     }) 
 
 

@@ -44,18 +44,18 @@ def add_orders(order : Annotated[order,Query()]):
     global count
     order_total = 0
     order_info = ""
+    count += 1
    
     for i in range(len(products)):
         if products[i].id == order.item_id:
             products[i].quantity -= order.item_quantity
-            count += 1
             order_total = products[i].price * order.item_quantity
-            order_info = f"{order.item_quantity} {products[i].name} at {order_total} naira"
+            order_info = f" {products[i].name} at {order_total} naira ({order.item_quantity})"
 
-            user_order = order_item(order_id = count,order_total = order_total,
-                                    order_info = order_info)
+            user_order = {"order_id" : count,"order_total" : order_total,
+                                    "order_info" : order_info}
             order_history.append(user_order)
-            return f"{user_order} \n order created successfully"
+            return user_order
         else:
             continue
         
