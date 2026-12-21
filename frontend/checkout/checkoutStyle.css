@@ -1,0 +1,88 @@
+body{
+    min-height:200vh ;
+    background-color: rgb(228, 205, 173);
+}
+.input_container{
+    padding: 10px;
+}
+.section_header{
+    font-size: 25px;
+}
+
+.product_card{
+    min-width: 120px;
+    display : inline-block;
+    background-color: beige;
+    border-radius: 3px;
+    padding: 15px;
+    margin-right: 5px;
+}
+.product_card:hover{
+    transform : scale(1.05)
+}
+.item_price{
+    margin-top: 8px;
+    margin-bottom: 8px;
+}
+
+#price_details{
+    border: 1px solid black;
+    padding-left: 10px;
+    min-width: 250px;
+}
+h3{
+    padding-bottom: 3px;
+    border-bottom: 1px solid black;
+}
+
+button{
+    background-color: chocolate;
+    font-size: 15px;
+}
+button:hover{
+    background-color: rgb(186, 104, 44);
+    transform : scale(0.95)
+}
+
+#price_details_holder{
+    display: flex;
+    justify-content: flex-end;
+}
+#place_order_btn{
+    margin-left: 10px;
+    color : black;
+    font-size: 20px;
+    width: 350px;
+    height :50px;
+    border-radius: 30px;
+    background-color: chocolate;
+    border : none;
+    z-index: 1;
+    position :fixed; 
+    bottom: 0px;
+}
+#place_order_btn_holder{
+    display:flex;
+    justify-content: center;
+}
+#payment_methods{
+    display : inline-block
+}
+#payment_details_section{
+    display : flex ;
+    justify-content: space-between;
+    border : 1px solid black;
+    margin-top: 20px;
+}
+nav{
+    display : block;
+    height : 20px;
+}
+nav a{
+    float :left;
+    color : chocolate
+}
+
+nav a:hover{
+    color : black;
+}
