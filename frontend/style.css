@@ -51,7 +51,6 @@ img{
     background-color: chocolate;
     position :sticky;
     border : none;
-    display : none
 
 }
 .item-quantity{
@@ -59,4 +58,11 @@ img{
 }
 .add-to-cart{
     display: block;
+}
+nav{
+    display: block;
+}
+footer{
+display :flex;
+justify-content: center;
 }

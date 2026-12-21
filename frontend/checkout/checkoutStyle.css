@@ -1,5 +1,5 @@
 body{
-    min-height:100vh ;
+    min-height:200vh ;
     background-color: rgb(228, 205, 173);
 }
 .input_container{
@@ -58,8 +58,19 @@ button:hover{
     background-color: chocolate;
     border : none;
     z-index: 1;
+    position :fixed; 
+    bottom: 0px;
 }
 #place_order_btn_holder{
     display:flex;
     justify-content: center;
+}
+#payment_methods{
+    display : inline-block
+}
+#payment_details_section{
+    display : flex ;
+    justify-content: space-between;
+    border : 1px solid black;
+    margin-top: 20px;
 }

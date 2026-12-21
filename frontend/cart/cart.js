@@ -7,7 +7,7 @@ let line_break = document.createElement('br')
 
 
 no_cart_text.setAttribute("id","no-cart-text")
-no_cart_text.innerText = "nothing to see yet"
+no_cart_text.innerText = "nothing to see yet,add products to your cart and see them appear here"
 
 
 
@@ -117,26 +117,27 @@ function create_cart_card(fetched_product,quantity){
                 const existing_product = shopping_bag.find
                                         (item => item.product_id == card_product_id)
                 existing_product.quantity +=1
-                localStorage.setItem("cart_items",JSON.stringify(shopping_bag)); 
+        localStorage.setItem("cart_items",JSON.stringify(shopping_bag)); 
+                
     }) 
 
-    
     
     let remove_from_cart = document.createElement('button')
     remove_from_cart.setAttribute("class","remove_from_cart")
     remove_from_cart.innerText = "remove"
     cart_card.appendChild(remove_from_cart)
-    remove_from_cart.addEventListener("click",function(){
-        card_id = remove_from_cart.parentElement.getAttribute("id")
+    remove_from_cart.addEventListener("click",function(e){
+        let parent = e.currentTarget.parentElement;
+        card_id = parent.getAttribute("id")
         card_product_id = card_id.at(-1)
-        console.log(card_product_id)
+        console.log(card_product_id);
         shopping_bag = JSON.parse(localStorage.getItem("cart_items"))
         console.log(shopping_bag)
-        let index_of_product = shopping_bag.findIndex(item => item.product_id == card_product_id)
-        console.log(index_of_product)
-        shopping_bag.splice(index_of_product)
-        console.log(shopping_bag)
-        /* localStorage.setItem("cart_items",JSON.stringify(shopping_bag)) */
+        console.log(JSON.parse(localStorage.getItem("cart_items")));
+        let new_shopping_bag = shopping_bag.filter(item => item.product_id != card_product_id)
+        console.log(new_shopping_bag)
+        localStorage.setItem("cart_items",JSON.stringify(new_shopping_bag))
+        
     })
 
     return cart_card
@@ -154,18 +155,13 @@ async function main(){
     else{
         no_cart_text.remove()
         for (let i = 0; i < cart.length;i++ ) {
-        
-            console.log(cart[i].product_id)
             product = await get_product(cart[i].product_id)
             console.log(product)
             let div = create_cart_card(product,cart[i].quantity)
-            console.log(div)
             cart_layout.appendChild(div)
             
             let product_total_price = product.price * cart[i].quantity
-            console.log(product_total_price)
             total_price = total_price + product_total_price
-            console.log(total_price)
             
         } 
     }

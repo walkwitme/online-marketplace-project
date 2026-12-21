@@ -24,6 +24,10 @@ const page_layout = document.querySelector(".products-section")
 const cart_btn = document.querySelector(".shopping-cart")
 let products =[]
 let cart = []
+
+cart_btn.addEventListener("click",function(){
+    window.location.href = "cart/cart.html"
+})
 async function get_products(){
     try{
         const res = await axios.get("http://127.0.0.1:8000/products")
@@ -65,7 +69,6 @@ function create_product_card(product){
         add_to_cart_btn.innerText = "Add to Cart"
 
         add_to_cart_btn.addEventListener("click",function(){
-            cart_btn.style.display = "inline"
             let product_details = {"product_id" : Number(add_to_cart_btn.getAttribute("id")),
                                     "quantity" :    1
             };

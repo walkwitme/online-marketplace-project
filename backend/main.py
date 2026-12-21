@@ -1,6 +1,7 @@
-from fastapi import FastAPI
+from fastapi import FastAPI,Query
 from models import product,order,order_item
 from fastapi.middleware.cors import CORSMiddleware
+from typing import Annotated
 
 app=FastAPI()
 app.add_middleware(
@@ -39,7 +40,7 @@ def get_products_by_id(product_id : int):
     return "product not found"
 
 @app.post("/orders")
-def add_orders(order : order):
+def add_orders(order : Annotated[order,Query()]):
     global count
     order_total = 0
     order_info = ""
@@ -58,7 +59,7 @@ def add_orders(order : order):
         else:
             continue
         
-        return "item not found"
+        return "{error : item not found}"
 
 @app.get ("/orders")
 def get_order_history():
